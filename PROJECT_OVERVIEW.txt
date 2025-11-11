@@ -1,0 +1,6 @@
+1. Next JS
+2. Typescript
+3. Shadcn
+4. Tailwind CSS
+5. Responsive Navbar
+6. Different Layout for Home and Login
