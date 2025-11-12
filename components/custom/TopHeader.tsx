@@ -1,4 +1,3 @@
-/* eslint-disable @next/next/no-img-element */
 import { Button } from '@/components/ui/button'; // Adjust path as needed
 import { Search, Heart, User, AppWindow } from 'lucide-react';
 import { Input } from '../ui/input';
