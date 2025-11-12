@@ -1,6 +1,6 @@
 import { Button } from '@/components/ui/button'; // Adjust path as needed
+import { Input } from '@/components/ui/input';
 import { Search, Heart, User, AppWindow } from 'lucide-react';
-import { Input } from '../ui/input';
 import Image from 'next/image';
 
 const TopHeader = () => {

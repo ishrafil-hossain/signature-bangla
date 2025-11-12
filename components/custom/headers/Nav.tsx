@@ -1,4 +1,4 @@
-import { MapPin, ChevronDown } from 'lucide-react';
+import { MapPin, ArrowUpRight } from 'lucide-react';
 
 const Nav = () => {
   
@@ -15,8 +15,8 @@ const Nav = () => {
         <button className="flex items-center gap-2 text-white font-medium hover:opacity-80 transition-opacity">
           <MapPin className="w-5 h-5" />
           <span>Comilla, Bangladesh</span>
-          <ChevronDown className="w-5 h-5" />
-        </button>
+          <ArrowUpRight className="w-5 h-5" />
+        </button> 
       </div>
 
       {/* Center: Navigation Links */}

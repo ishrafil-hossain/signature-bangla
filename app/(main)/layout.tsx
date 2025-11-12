@@ -1,5 +1,5 @@
-import Nav from "@/components/custom/Nav/Nav";
-import TopHeader from "@/components/custom/TopHeader";
+import TopHeader from "@/components/custom/headers/TopHeader";
+import Nav from "@/components/custom/headers/Nav";
 
 export default function MainLayout({
   children,
@@ -8,7 +8,7 @@ export default function MainLayout({
 }>) {
   return (
     <div>
-      <div className="mb-3.5">
+      <div>
         <TopHeader/>
         <Nav />
       </div>
