@@ -1,175 +1,75 @@
-/* eslint-disable @next/next/no-img-element */
-"use client";
-import { useState } from "react";
-import Link from "next/link";
-import { Button } from "@/components/ui/button";
-import { Bookmark, MenuIcon, XIcon } from "lucide-react";
-import { usePathname } from "next/navigation";
-// import UserMenu from "./UserMenu";
-
-const navItems = [
-  { name: "Home", path: "/" },
-  { name: "Tenders", path: "/tenders" },
-  { name: "Contracts", path: "/contracts" },
-];
+import { MapPin, ChevronDown } from 'lucide-react';
 
 const Nav = () => {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const pathname = usePathname();
-
-  const closeMobileMenu = () => {
-    setMobileMenuOpen(false);
-  };
-
-  // active route checking
-  const IsActiveRoute = (path: string) => {
-    if (path === "/" && pathname !== "/") {
-      return false;
-    }
-    return pathname.startsWith(path);
-  };
+  
+  // Approximated text color for "Track your order"
+  const trackOrderTextColor = 'text-orange-500';
 
   return (
-    <header className="border-b">
-      <div className="container">
-        <div className="flex items-center justify-between h-16">
-          {/* Logo and name */}
-          <div className="flex items-center gap-2.5">
-            <Link href="/" className="flex items-center gap-2">
-              <img src="/logo.jpg" alt="Flyte Tender Logo" className="w-[36px] h-[36px]" />
-            </Link>
-            <h2>Autonomo</h2>
-          </div>
-
-          {/* Desktop Navigation & button */}
-          <nav className="hidden lg:flex items-center gap-8">
-            {navItems.map((item, index: number) => (
-              <Link
-                key={index}
-                href={item.path}
-                className={`${
-                  IsActiveRoute(item?.path) ? "text-primary font-bold" : "text-black font-medium"
-                } text-base hover:text-primary`}
-              >
-                {item.name}
-              </Link>
-            ))}
-
-            {/* buttons */}
-            <div className="hidden lg:flex items-center gap-6">
-              <Link
-                href="/wish-list"
-                className="px-2 py-[5px] flex items-center gap-1 border border-primary hover:bg-primary hover:text-white rounded-md"
-              >
-                <Bookmark size={16} /> Favourites
-              </Link>
-              <Button size="sm" className="py-2 bg-primary hover:bg-primaryHover text-white">
-                Subscribe
-              </Button>
-
-              <Link href="/login">
-                <Button
-                  variant="outline"
-                  size="sm"
-                  className="px-5 py-2 bg-[#F0F8FF] hover:bg-primary hover:text-white"
-                >
-                  Login
-                </Button>
-              </Link>
-            </div>
-          </nav>
-
-          {/* Mobile Menu Icon */}
-          <button
-            className="lg:hidden inline-flex items-center justify-center p-2 rounded-md focus:outline-none"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          >
-            <MenuIcon className="w-6 h-6" />
-          </button>
-        </div>
-
-        {/* Mobile Menu */}
-        <div
-          className={`pt-1 lg:hidden fixed top-0 right-0 w-full h-full bg-primary shadow-md transform transition-transform duration-500 ${
-            mobileMenuOpen ? "translate-x-0" : "translate-x-full"
-          }`}
-        >
-          {/* close button with logo */}
-          <div className="px-4 flex justify-between items-center h-16">
-            <Link href="/" className="flex items-center gap-2">
-              <img src="/logo_white.png" alt="Flyte Tender Logo" className="w-[120px] h-auto" />
-            </Link>
-
-            <Button onClick={closeMobileMenu} className="text-white p-2 border rounded-full">
-              <XIcon className="w-6 h-6" />
-            </Button>
-          </div>
-
-          {/* nav item with button */}
-          <nav className="mt-5 flex flex-col">
-            {/* login & create button */}
-            <div className="px-4 flex flex-col gap-4 py-4">
-              <Link
-                href="/login"
-                className="py-2.5 w-full hover:bg-primary text-white text-center border rounded-none"
-                onClick={closeMobileMenu}
-              >
-                Login
-              </Link>
-              <Link
-                href="/login"
-                className="py-2.5 w-full bg-white hover:bg-primary text-black hover:text-white text-center border rounded-none"
-                onClick={closeMobileMenu}
-              >
-                Create Account
-              </Link>
-            </div>
-
-            <div className="flex flex-col">
-              {navItems.map((item, index: number) => (
-                <Link
-                  key={index}
-                  href={item.path}
-                  onClick={closeMobileMenu} // Close menu on item click
-                  className={`${
-                    IsActiveRoute(item?.path) ? "text-white font-bold" : "text-gray-300"
-                  } px-4 py-2.5 text-sm border-b border-[#314a7c]`}
-                >
-                  {item.name}
-                </Link>
-              ))}
-              <Link
-                href=""
-                onClick={closeMobileMenu}
-                className={`${
-                  pathname === "favorite" ? "text-white font-bold" : "text-gray-300"
-                } px-4 py-2.5 text-sm border-b border-[#314a7c]`}
-              >
-                Favorite
-              </Link>
-              <Link
-                href=""
-                onClick={closeMobileMenu}
-                className={`${
-                  pathname === "subscribe" ? "text-white font-bold" : "text-gray-300"
-                } px-4 py-2.5 text-sm border-b border-[#314a7c]`}
-              >
-                Subscribe
-              </Link>
-              <Link
-                href=""
-                onClick={closeMobileMenu}
-                className={`${
-                  pathname === "join-flyte-tender" ? "text-white font-bold" : "text-gray-300"
-                } px-4 py-2.5 text-sm border-b border-[#314a7c]`}
-              >
-                Join FlyteTender
-              </Link>
-            </div>
-          </nav>
-        </div>
+    <div 
+      className={`px-40 py-3 bg-secondary flex items-center justify-between w-full`}
+      aria-label="Secondary navigation"
+    >
+      {/* Left Side: Location */}
+      <div className="flex">
+        <button className="flex items-center gap-2 text-white font-medium hover:opacity-80 transition-opacity">
+          <MapPin className="w-5 h-5" />
+          <span>Comilla, Bangladesh</span>
+          <ChevronDown className="w-5 h-5" />
+        </button>
       </div>
-    </header>
+
+      {/* Center: Navigation Links */}
+      <nav className="flex-grow flex justify-center">
+        <div className="flex items-center bg-white rounded-full shadow-sm p-1.5">
+          <a
+            href="#"
+            className="py-2 px-6 bg-teal-500 text-white rounded-full font-semibold text-sm transition-colors"
+          >
+            Grocery
+          </a>
+          <a
+            href="#"
+            className="py-2 px-6 text-gray-700 hover:text-teal-600 font-semibold text-sm transition-colors"
+          >
+            Pharmacy
+          </a>
+          <a
+            href="#"
+            className="py-2 px-6 text-gray-700 hover:text-teal-600 font-semibold text-sm transition-colors"
+          >
+            Fashion
+          </a>
+          <a
+            href="#"
+            className="py-2 px-6 text-gray-700 hover:text-teal-600 font-semibold text-sm transition-colors"
+          >
+            Offer
+          </a>
+          <a
+            href="#"
+            className="py-2 px-6 text-gray-700 hover:text-teal-600 font-semibold text-sm transition-colors"
+          >
+            Flash Sale
+          </a>
+        </div>
+      </nav>
+
+      {/* Right Side: Track & Support */}
+      <div className="flex items-center gap-6">
+        <button
+          className={`bg-white ${trackOrderTextColor} rounded-full py-2.5 px-6 font-bold shadow-sm hover:bg-gray-100 transition-colors`}
+        >
+          Track your order
+        </button>
+        <a
+          href="#"
+          className="text-white font-bold hover:opacity-80 transition-opacity"
+        >
+          Support
+        </a>
+      </div>
+    </div>
   );
 };
 

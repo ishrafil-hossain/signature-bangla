@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Autonomo",
-  description: "Autonomo description",
+  title: "Signature Bangla",
+  description: "Signature Bangla description",
 };
 
 export default function RootLayout({
