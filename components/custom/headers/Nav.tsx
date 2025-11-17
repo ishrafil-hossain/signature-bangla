@@ -7,7 +7,7 @@ const Nav = () => {
 
   return (
     <div 
-      className={`px-40 py-3 bg-secondary flex items-center justify-between w-full`}
+      className={`px-5 py-3 bg-secondary flex items-center justify-between w-full`}
       aria-label="Secondary navigation"
     >
       {/* Left Side: Location */}

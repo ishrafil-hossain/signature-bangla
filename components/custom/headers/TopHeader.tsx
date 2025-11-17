@@ -7,7 +7,7 @@ const TopHeader = () => {
   const buttonTextColor = 'text-teal-700';
   return (
     <nav 
-      className={`px-40 py-2 bg-primary flex items-center justify-between w-full`}
+      className={`py-2 bg-primary flex items-center justify-between w-full`}
       aria-label="Main navigation"
     >
       <div className="flex items-center">

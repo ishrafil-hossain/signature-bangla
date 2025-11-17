@@ -77,6 +77,7 @@ module.exports = {
          // custom colors 
         primary: "#09889E",
         primaryHover: "#1a2b50",
+        sectionBg:"#E9F6FF",
         secondary:"#0BAFCB",
         accent: "#F6921E",
         lavender: "#E6E6FA",

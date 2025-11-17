@@ -95,6 +95,6 @@ a {
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-[#f5f6f6] text-foreground;
   }
 }

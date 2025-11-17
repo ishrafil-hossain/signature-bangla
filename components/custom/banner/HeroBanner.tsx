@@ -43,7 +43,7 @@ const HeroBanner = () => {
 
     return (
       <section className="container mx-auto px-4 py-8">
-        <div className="grid grid-cols-3 grid-rows-2 gap-4 w-full aspect-[2/1] md:aspect-[2.5/1]">
+        <div className="grid lg:grid-cols-3 grid-rows-2 gap-4 w-full aspect-[2/1] md:aspect-[2.5/1]">
           {images.map((image, index) => (
             <div
               key={image.src}
