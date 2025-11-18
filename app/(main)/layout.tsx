@@ -13,12 +13,12 @@ export default function MainLayout({
         <TopHeader />
         <Nav />
       </div>
-      <main className="grid grid-cols-12">
-        <div className="col-span-2">
+      <main className="grid grid-cols-1 lg:grid-cols-12">
+        <div className="col-span-2 hidden lg:block">
           <SideNav />
         </div>
-        <div className="col-span-9">{children}</div>
-        <div className="col-span-1">cart </div>
+        <div className="lg:col-span-9">{children}</div>
+        <div className="col-span-1 hidden lg:block">cart </div>
       </main>
     </div>
   );

@@ -1,5 +1,7 @@
 import HeroBanner from "@/components/custom/banner/HeroBanner";
 import ProductCarousel from "@/components/custom/carousel/ProductCarousel";
+import ProductCarouselBG from "@/components/custom/carousel/ProductCarouselBG";
+import ImageSection from "@/components/custom/common/ImageSection";
 import CategorySection from "@/components/custom/home/CategorySection";
 import React from "react";
 
@@ -8,7 +10,38 @@ const page = () => {
     <div className="mb-20">
       <HeroBanner />
       <CategorySection />
-      <ProductCarousel />
+      <ProductCarousel
+        title="Favorites Items"
+        buttonName="See more"
+        buttonUrl="#"
+        bgColor="#E9F6FF"
+      />
+      <ImageSection image="/assets/section-image.png" />
+      <ProductCarousel
+        title="You Might Need"
+        buttonName="See more"
+        buttonUrl="#"
+        bgColor="#E9F6FF"
+      />
+      <ProductCarouselBG
+        title="Popular Item"
+        buttonName="See more"
+        buttonUrl="#"
+        bgImage="/assets/carousel-bg-image.jpg"
+      />
+      <ProductCarousel
+        title="Flash Sale"
+        buttonName="See more"
+        buttonUrl="#"
+        bgColor="#E9F6FF"
+      />
+      <ProductCarouselBG
+        title="More Item"
+        buttonName="See more"
+        buttonUrl="#"
+        bgImage="/assets/carousel-bg-image-2.jpg"
+      />
+      <ImageSection image="/assets/section-image-2.png" />
     </div>
   );
 };

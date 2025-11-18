@@ -3,7 +3,7 @@ import CategoryCard from "../cards/CategoryCard";
 
 const CategorySection = () => {
   return (
-    <section className=" py-6 bg-[#f5f6f6]">
+    <section className="mt-6 bg-[#f5f6f6]">
       <div className="container mx-auto grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
         {categoryData.map((category) => (
           <CategoryCard

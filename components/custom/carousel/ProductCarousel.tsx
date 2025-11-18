@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
-import React, { useRef } from "react";
+import React, { FC, useRef } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
 import "swiper/css/navigation";
@@ -10,15 +10,33 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import ProductCard from "../cards/ProductCard";
 import Link from "next/link";
 
-const ProductCarousel = () => {
+interface ProductCarouselProps {
+  title: string;
+  buttonName: string;
+  buttonUrl: string;
+  bgColor?: string;
+}
+
+const ProductCarousel: FC<ProductCarouselProps> = ({
+  title,
+  buttonName,
+  buttonUrl,
+  bgColor = "#E9F6FF",
+}) => {
   const swiperRef = useRef<any>(null);
   return (
-    <div className="p-6 bg-sectionBg rounded-2xl">
+    <section
+      className="mt-6 p-6 rounded-2xl"
+      style={{ backgroundColor: bgColor }}
+    >
       {/* header  */}
       <div className="flex justify-between">
-        <p className="text-2xl text-[#001F25] font-medium">Favorites Items</p>
-        <Link href="" className="text-base text-[#001F25] font-medium">
-          See more
+        <p className="text-2xl text-[#001F25] font-medium">{title}</p>
+        <Link
+          href={`${buttonUrl}`}
+          className="text-base text-[#001F25] font-medium"
+        >
+          {buttonName}
         </Link>
       </div>
 
@@ -80,7 +98,7 @@ const ProductCarousel = () => {
           </button>
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 
