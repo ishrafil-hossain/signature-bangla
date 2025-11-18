@@ -75,7 +75,7 @@ const HeroBanner = () => {
   const smallImages = images.filter((_, i) => i !== activeIndex);
 
   return (
-    <section className="mt-6 container mx-auto">
+    <section className="container mt-6">
       <div className="grid grid-cols-3 grid-rows-2 gap-4 w-full aspect-[2/1] md:aspect-[2.5/1]">
         {/* Slot 0: Main Image */}
         <div

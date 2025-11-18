@@ -26,7 +26,7 @@ const ProductCarousel: FC<ProductCarouselProps> = ({
   const swiperRef = useRef<any>(null);
   return (
     <section
-      className="mt-6 p-6 rounded-2xl"
+      className="container mt-6 p-6 rounded-2xl"
       style={{ backgroundColor: bgColor }}
     >
       {/* header  */}

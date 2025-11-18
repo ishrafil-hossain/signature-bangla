@@ -26,7 +26,7 @@ const ProductCarouselBG: FC<ProductCarouselBGProps> = ({
   const swiperRef = useRef<any>(null);
   return (
     <section
-      className="mt-6 p-6 rounded-2xl bg-bottom bg-cover bg-no-repeat"
+      className="container mt-6 p-6 rounded-2xl bg-bottom bg-cover bg-no-repeat"
       style={{ backgroundImage: `url(${bgImage})` }}
     >
       {/* header  */}
