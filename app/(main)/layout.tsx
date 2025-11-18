@@ -1,6 +1,7 @@
 import TopHeader from "@/components/custom/headers/TopHeader";
 import Nav from "@/components/custom/headers/Nav";
 import Sidebar from "@/components/custom/headers/Sidebar";
+import Footer from "@/components/custom/footer/footer";
 
 export default function MainLayout({
   children,
@@ -20,6 +21,9 @@ export default function MainLayout({
         <div className="lg:col-span-9">{children}</div>
         <div className="col-span-1 hidden lg:block"> </div>
       </main>
+      <div>
+        <Footer />
+      </div>
     </div>
   );
 }
