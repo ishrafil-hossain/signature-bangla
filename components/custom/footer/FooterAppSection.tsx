@@ -7,7 +7,7 @@ import React from "react";
 const FooterAppSection = () => {
   return (
     <div className="text-center lg:text-left">
-      <h3 className="text-[#8FE2F0] text-xl font-medium">Get App</h3>
+      <h3 className="text-[#8FE2F0] text-base lg:text-xl font-medium">Get App</h3>
       <p className="mt-2 text-sm mb-4 leading-relaxed">
         Join Us as a Vendor, Download the App to Grow Your Business.
       </p>

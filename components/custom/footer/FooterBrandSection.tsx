@@ -17,7 +17,7 @@ const FooterBrandSection = () => {
 
       {/* Social Media */}
       <div>
-        <h3 className="text-base font-semibold">Follow Us</h3>
+        <h3 className="text-[#8FE2F0] text-base font-medium">Follow Us</h3>
         <div className="mt-4 flex gap-3 justify-center lg:justify-start">
           <Link
             href="https://facebook.com"

@@ -28,7 +28,7 @@ const Footer: React.FC = () => {
 
   return (
     <footer className="bg-[#0B5E6D] text-white">
-      <div className="container mx-auto px-20 py-12 lg:py-16">
+      <div className="container mx-auto px-4 lg:px-20 py-10 lg:py-16">
         {/* Main Footer Content */}
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-8 lg:gap-12">
           {/* Brand Section */}
@@ -36,7 +36,7 @@ const Footer: React.FC = () => {
 
           {/* Support Section */}
           <div className="text-center lg:text-left">
-            <h3 className="text-[#8FE2F0] text-xl font-medium">Support</h3>
+            <h3 className="text-[#8FE2F0] text-base lg:text-xl font-medium">Support</h3>
             <ul className="mt-4 space-y-2">
               {supportLinks.map((link) => (
                 <li key={link.label}>
@@ -53,7 +53,7 @@ const Footer: React.FC = () => {
 
           {/* Category Section */}
           <div className="text-center lg:text-left">
-            <h3 className="text-[#8FE2F0] text-xl font-medium">Category</h3>
+            <h3 className="text-[#8FE2F0] text-base lg:text-xl font-medium">Category</h3>
             <ul className="mt-4 space-y-2">
               {categoryLinks.map((link) => (
                 <li key={link.label}>
