@@ -1,6 +1,6 @@
 import HeroBanner from "@/components/custom/banner/HeroBanner";
+import ProductCarousel from "@/components/custom/carousel/ProductCarousel";
 import CategorySection from "@/components/custom/home/CategorySection";
-import FavoriteItems from "@/components/custom/sections/FavoriteItems";
 import React from "react";
 
 const page = () => {
@@ -8,7 +8,7 @@ const page = () => {
     <div className="mb-20">
       <HeroBanner />
       <CategorySection />
-      <FavoriteItems />
+      <ProductCarousel />
     </div>
   );
 };
