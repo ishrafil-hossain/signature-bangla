@@ -18,7 +18,7 @@ export default function MainLayout({
           <Sidebar />
         </div>
         <div className="lg:col-span-9">{children}</div>
-        <div className="col-span-1 hidden lg:block">cart </div>
+        <div className="col-span-1 hidden lg:block"> </div>
       </main>
     </div>
   );

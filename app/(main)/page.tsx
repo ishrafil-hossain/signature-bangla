@@ -3,6 +3,7 @@ import ProductCarousel from "@/components/custom/carousel/ProductCarousel";
 import ProductCarouselBG from "@/components/custom/carousel/ProductCarouselBG";
 import ImageSection from "@/components/custom/common/ImageSection";
 import CategorySection from "@/components/custom/home/CategorySection";
+import FloatingCart from "@/components/custom/home/FloatingCart";
 import React from "react";
 
 const page = () => {
@@ -10,6 +11,7 @@ const page = () => {
     <div className="mb-20">
       <HeroBanner />
       <CategorySection />
+      <FloatingCart/>
       <ProductCarousel
         title="Favorites Items"
         buttonName="See more"
