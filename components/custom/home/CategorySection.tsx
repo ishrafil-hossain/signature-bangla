@@ -19,3 +19,21 @@ const CategorySection = () => {
   );
 };
 export default CategorySection;
+
+{/* <section className="mt-6 bg-[#f5f6f6] py-4">
+  <div className="container mx-auto">
+    <div className="overflow-x-auto">
+      <div className="inline-grid grid-rows-2 grid-flow-col gap-4 auto-cols-[150px] sm:auto-cols-[180px]">
+        {categoryData.map((category) => (
+          <CategoryCard
+            key={category.id}
+            imgSrc={category.imgSrc}
+            title={category.title}
+            itemCount={category.itemCount}
+            bgColor={category.bgColor}
+          />
+        ))}
+      </div>
+    </div>
+  </div>
+</section>; */}
