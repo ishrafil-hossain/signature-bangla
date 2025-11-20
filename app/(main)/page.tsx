@@ -1,10 +1,11 @@
 import HeroBanner from "@/components/custom/banner/HeroBanner";
 import ProductCarousel from "@/components/custom/carousel/ProductCarousel";
 import ProductCarouselBG from "@/components/custom/carousel/ProductCarouselBG";
-import ImageSection from "@/components/custom/common/ImageSection";
+import ImageSection from "@/components/custom/sections/ImageSection";
 import CategorySection from "@/components/custom/home/CategorySection";
 import FloatingCart from "@/components/custom/home/FloatingCart";
 import React from "react";
+import HotDealSection from "@/components/custom/sections/HotDealSection";
 
 const page = () => {
   return (
@@ -18,6 +19,7 @@ const page = () => {
         buttonUrl="#"
         bgColor="#E9F6FF"
       />
+      <HotDealSection/>
       <ImageSection image="/assets/section-image.png" />
       <ProductCarousel
         title="You Might Need"

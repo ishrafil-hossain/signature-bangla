@@ -33,7 +33,7 @@ const ProductCarousel: FC<ProductCarouselProps> = ({
       {/* Header */}
       <div className="flex justify-between">
         <p className="text-2xl text-[#001F25] font-medium">{title}</p>
-        <Link href={buttonUrl} className="text-base text-[#001F25] font-medium">
+        <Link href={buttonUrl} className="text-base text-[#FC6604] lg:text-[#001F25] font-medium">
           {buttonName}
         </Link>
       </div>
