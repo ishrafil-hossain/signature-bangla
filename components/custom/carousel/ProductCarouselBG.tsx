@@ -40,8 +40,22 @@ const ProductCarouselBG: FC<ProductCarouselBGProps> = ({
         </Link>
       </div>
 
-      {/* carousel  */}
-      <div className="mt-3 my-3 relative">
+      {/* Mobile View */}
+      <div className="sm:hidden mt-4 overflow-x-auto scrollbar-none flex gap-4">
+        {Array(10)
+          .fill("")
+          .map((_, index) => (
+            <div
+              key={index}
+              className="min-w-[140px] bg-white rounded-2xl shadow-sm"
+            >
+              <ProductCard />
+            </div>
+          ))}
+      </div>
+
+      {/* Desktop View */}
+      <div className="hidden sm:block mt-3 my-3 relative">
         <Swiper
           autoplay={{
             delay: 2500,
