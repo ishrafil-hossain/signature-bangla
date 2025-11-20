@@ -27,7 +27,7 @@ const Footer: React.FC = () => {
   ];
 
   return (
-    <footer className="bg-[#0B5E6D] text-white">
+    <footer className="lg:mt-11 bg-[#0B5E6D] text-white">
       <div className="container mx-auto px-4 lg:px-20 py-10 lg:py-16">
         {/* Main Footer Content */}
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-8 lg:gap-12">
