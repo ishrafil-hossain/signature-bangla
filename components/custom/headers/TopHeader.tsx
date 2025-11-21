@@ -10,7 +10,7 @@ const TopHeader = () => {
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const buttonTextColor = "text-teal-700";
   return (
-    <div className="bg-primary">
+    <div className="bg-primary fixed top-0 left-0 w-full">
       {/* For Large Device  */}
       <nav
         className={`container py-2 hidden lg:flex items-center justify-between w-full`}
@@ -139,10 +139,20 @@ const TopHeader = () => {
           </button>
         </div>
 
-        {/* sidebar  */}
+        {/* Sidebar Overlay */}
         {isOpen && (
-          <div className="w-full h-full absolute -top-6 -left-6 z-10">
-            <Sidebar />
+          <div
+            className="fixed inset-0 bg-black/40 z-50"
+            onClick={() => setIsOpen(false)}
+          >
+            {/* Sidebar Panel */}
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className={`absolute top-0 left-0 bottom-0 w-[200px] bg-white shadow-lg transform transition-transform duration-300 overflow-y-auto
+        ${isOpen ? "translate-x-0" : "-translate-x-full"}`}
+            >
+              <Sidebar closeSidebar={() => setIsOpen(false)} />
+            </div>
           </div>
         )}
       </nav>

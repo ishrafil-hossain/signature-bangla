@@ -10,7 +10,7 @@ export default function MainLayout({
 }>) {
   return (
     <div>
-      <div>
+      <div className="sticky top-0 h-[133px] z-50">
         <TopHeader />
         <Nav />
       </div>

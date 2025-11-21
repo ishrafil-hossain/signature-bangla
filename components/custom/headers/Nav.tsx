@@ -2,7 +2,7 @@ import { MapPin, ArrowUpRight } from "lucide-react";
 
 const Nav = () => {
   return (
-    <div className="bg-secondary hidden lg:block">
+    <div className="bg-secondary hidden lg:block fixed top-[61px] left-0 w-full">
       <div
         className={`container py-3 flex items-center justify-between w-full`}
         aria-label="Secondary navigation"
