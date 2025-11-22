@@ -148,8 +148,9 @@ const TopHeader = () => {
             {/* Sidebar Panel */}
             <div
               onClick={(e) => e.stopPropagation()}
-              className={`absolute top-0 left-0 bottom-0 w-[200px] bg-white shadow-lg transform transition-transform duration-300 overflow-y-auto
-        ${isOpen ? "translate-x-0" : "-translate-x-full"}`}
+              className={`absolute top-0 left-0 bottom-0 w-[200px] bg-white shadow-lg transform transition-transform duration-300 overflow-y-auto ${
+                isOpen ? "translate-x-0" : "-translate-x-full"
+              }`}
             >
               <Sidebar closeSidebar={() => setIsOpen(false)} />
             </div>
