@@ -21,7 +21,7 @@ export default function MainLayout({
         <div className="lg:col-span-9">{children}</div>
         <div className="col-span-1 hidden lg:block"> </div>
       </main>
-      <div>
+      <div id="footer-sentinel">
         <Footer />
       </div>
     </div>

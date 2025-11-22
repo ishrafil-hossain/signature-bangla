@@ -1,44 +1,39 @@
-"use client"
+"use client";
 /* eslint-disable @next/next/no-img-element */
-import React, { useState } from 'react';
-
-// Source data for the images - Updated with your provided data
+import React, { useState } from "react";
 const images = [
   {
-    src: '/assets/banner/banner-1.png',
-    alt: 'Main Promotion Banner',
+    src: "/assets/banner/banner-1.png",
+    alt: "Main Promotion Banner",
   },
   {
-    src: '/assets/banner/banner.png',
-    alt: 'Special Offer 1',
+    src: "/assets/banner/banner.png",
+    alt: "Special Offer 1",
   },
   {
-    src: '/assets/banner/banner-3.png',
-    alt: 'Special Offer 2',
+    src: "/assets/banner/banner-3.png",
+    alt: "Special Offer 2",
   },
 ];
 
 const HeroBanner = () => {
-  // State to track which image is currently in the "main" slot
-  // 0 means the first image, 1 means the second, etc.
   const [activeIndex, setActiveIndex] = useState(0);
-
   const totalImages = images.length;
 
   if (totalImages === 0) {
     return null;
   }
 
-  // --- Handle 1 or 2 image cases (from your original logic) ---
+  // --- Handle 1 or 2 image cases ---
   if (totalImages < 3) {
     const getImageClass = (index: number) => {
       if (totalImages === 1) {
-        return 'col-span-3 row-span-2';
+        return "col-span-3 row-span-2";
       }
       if (totalImages === 2) {
-        return index === 0 ? 'col-span-2 row-span-2' : 'col-span-1 row-span-2';
+        return index === 0 ? "col-span-2 row-span-2" : "col-span-1 row-span-2";
       }
-      return '';
+      return "";
     };
 
     return (
@@ -63,7 +58,7 @@ const HeroBanner = () => {
     );
   }
 
-  // --- Main logic for 3 images (with swap functionality) ---
+  // --- Main logic for 3 images ---
 
   // Set the active image based on state
   const handleSetActive = (index: number) => {
@@ -76,7 +71,7 @@ const HeroBanner = () => {
 
   return (
     <section className="container mt-6">
-      <div className="grid grid-cols-3 grid-rows-2 gap-4 w-full aspect-[2/1] md:aspect-[2.5/1]">
+      <div className="grid lg:grid-cols-3 lg:grid-rows-2 gap-4 w-full aspect-[2/1] lg:aspect-[2.5/1]">
         {/* Slot 0: Main Image */}
         <div
           key={mainImage.src}
@@ -95,8 +90,8 @@ const HeroBanner = () => {
                 onClick={() => handleSetActive(dotIndex)}
                 className={`w-2.5 h-2.5 rounded-full transition-all duration-300 ${
                   activeIndex === dotIndex
-                    ? 'bg-white scale-110'
-                    : 'bg-white/50 hover:bg-white/75'
+                    ? "bg-white scale-110"
+                    : "bg-white/50 hover:bg-white/75"
                 }`}
                 aria-label={`Show image ${dotIndex + 1}`}
               />
