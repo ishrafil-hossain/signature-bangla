@@ -3,9 +3,9 @@ import { Button } from "@/components/ui/button"; // Adjust path as needed
 import { Input } from "@/components/ui/input";
 import { Search, Heart, User, AppWindow, Menu } from "lucide-react";
 import Image from "next/image";
-import Sidebar from "./Sidebar";
+import Sidebar from "./sidebar";
 import { useState } from "react";
-import ShoppingCart from "../cards/ShoppingCart";
+import ShoppingCart from "../cards/shopping-cart";
 
 const TopHeader = () => {
   const [isOpen, setIsOpen] = useState<boolean>(false);
@@ -161,22 +161,22 @@ const TopHeader = () => {
       </nav>
 
       {/* shopping cart  */}
-       {isCartOpen && (
+      {isCartOpen && (
+        <div
+          className="fixed inset-0 bg-black/40 z-50"
+          onClick={() => setIsOpen(false)}
+        >
+          {/* Sidebar Panel */}
           <div
-            className="fixed inset-0 bg-black/40 z-50"
-            onClick={() => setIsOpen(false)}
+            onClick={(e) => e.stopPropagation()}
+            className={`absolute top-[130px] right-0 bottom-0 bg-white shadow-lg transform transition-transform duration-300 overflow-y-auto ${
+              isCartOpen ? "translate-x-0" : "-translate-x-full"
+            }`}
           >
-            {/* Sidebar Panel */}
-            <div
-              onClick={(e) => e.stopPropagation()}
-              className={`absolute top-[130px] right-0 bottom-0 bg-white shadow-lg transform transition-transform duration-300 overflow-y-auto ${
-                isCartOpen ? "translate-x-0" : "-translate-x-full"
-              }`}
-            >
-              <ShoppingCart closeSoppingCart={() => setIsCartOpen(false)} />
-            </div>
+            <ShoppingCart closeSoppingCart={() => setIsCartOpen(false)} />
           </div>
-        )}
+        </div>
+      )}
     </div>
   );
 };

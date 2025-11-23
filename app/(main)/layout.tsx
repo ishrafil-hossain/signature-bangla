@@ -1,8 +1,8 @@
-import TopHeader from "@/components/custom/headers/TopHeader";
-import Nav from "@/components/custom/headers/Nav";
-import Sidebar from "@/components/custom/headers/Sidebar";
-import Footer from "@/components/custom/footer/footer";
-import FloatingCart from "@/components/custom/home/FloatingCart";
+import TopHeader from "@/components/headers/top-header";
+import Sidebar from "@/components/headers/sidebar";
+import Footer from "@/components/footer/footer";
+import FloatingCart from "@/components/home/floating-cart";
+import Nav from "@/components/headers/nav";
 
 export default function MainLayout({
   children,
@@ -15,7 +15,7 @@ export default function MainLayout({
         <TopHeader />
         <Nav />
       </div>
-       <FloatingCart/>
+      <FloatingCart />
       <main className="grid grid-cols-1 lg:grid-cols-12">
         <div className="col-span-2 hidden lg:block">
           <Sidebar />

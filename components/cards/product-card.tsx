@@ -4,7 +4,7 @@ import { Heart, Plus, Minus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { useState } from "react";
-import Symbol from "../svg/Symbol";
+import Symbol from "../svg/symbol";
 
 const ProductCard = () => {
   const [isHovered, setIsHovered] = useState(false);

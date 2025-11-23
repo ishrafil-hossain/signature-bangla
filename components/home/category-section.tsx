@@ -1,5 +1,5 @@
 import { categoryData } from "@/dummy-data/categories";
-import CategoryCard from "../cards/CategoryCard";
+import CategoryCard from "../cards/category-card";
 
 const CategorySection = () => {
   return (

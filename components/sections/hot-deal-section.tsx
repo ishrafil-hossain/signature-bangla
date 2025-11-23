@@ -1,7 +1,7 @@
 import React from "react";
-import ProductCard from "../cards/ProductCard";
+import ProductCard from "../cards/product-card";
 import Link from "next/link";
-import TimingCard from "../cards/TimingCard";
+import TimingCard from "../cards/timing-card";
 
 const HotDealSection = () => {
   return (
@@ -22,7 +22,10 @@ const HotDealSection = () => {
               </p>
             </div>
           </div>
-          <Link href="" className="text-xs lg:text-base text-[#FC6604] lg:text-white font-medium">
+          <Link
+            href=""
+            className="text-xs lg:text-base text-[#FC6604] lg:text-white font-medium"
+          >
             See more
           </Link>
         </div>

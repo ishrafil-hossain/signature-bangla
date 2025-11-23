@@ -1,10 +1,10 @@
-import HeroBanner from "@/components/custom/banner/HeroBanner";
-import ProductCarousel from "@/components/custom/carousel/ProductCarousel";
-import ProductCarouselBG from "@/components/custom/carousel/ProductCarouselBG";
-import ImageSection from "@/components/custom/sections/ImageSection";
-import CategorySection from "@/components/custom/home/CategorySection";
+import HeroBanner from "@/components/banner/hero-banner";
+import ProductCarousel from "@/components/carousel/product-carousel";
+import ProductCarouselBG from "@/components/carousel/product-carousel-bg";
+import ImageSection from "@/components/sections/image-section";
+import CategorySection from "@/components/home/category-section";
 import React from "react";
-import HotDealSection from "@/components/custom/sections/HotDealSection";
+import HotDealSection from "@/components/sections/hot-deal-section";
 
 const page = () => {
   return (
@@ -17,7 +17,7 @@ const page = () => {
         buttonUrl="#"
         bgColor="#E9F6FF"
       />
-      <HotDealSection/>
+      <HotDealSection />
       <ImageSection image="/assets/section-image.png" />
       <ProductCarousel
         title="You Might Need"

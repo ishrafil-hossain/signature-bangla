@@ -1,7 +1,7 @@
 import React from "react";
 import Link from "next/link";
-import FooterBrandSection from "./FooterBrandSection";
-import FooterAppSection from "./FooterAppSection";
+import FooterBrandSection from "./footer-brand-section";
+import FooterAppSection from "./footer-app-section";
 
 interface FooterLink {
   label: string;
