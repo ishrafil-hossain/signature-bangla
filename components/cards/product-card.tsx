@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { useState } from "react";
 import Symbol from "../svg/symbol";
+import Link from "next/link";
 
 const ProductCard = () => {
   const [isHovered, setIsHovered] = useState(false);
@@ -19,7 +20,7 @@ const ProductCard = () => {
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
-      {/* Overlay - For Large Device */}
+      {/* Overlay - Only For Large Device */}
       <div
         className={`absolute inset-0 bg-gray-800/80 rounded-lg transition-opacity duration-300 hidden lg:flex flex-col items-center justify-center z-10 ${
           isHovered ? "opacity-100" : "opacity-0 pointer-events-none"
@@ -98,12 +99,12 @@ const ProductCard = () => {
 
       {/* Buttons */}
       <div className="mt-4 hidden lg:flex gap-2">
-        <Button
-          variant="outline"
+        <Link
+          href="/grocery/tomato"
           className="border-[#CCCCCC] text-[#CCCCCC] hover:bg-teal-50"
         >
           Details
-        </Button>
+        </Link>
         <Button className="px-[11px] py-2.5 bg-primary hover:bg-teal-700 text-white">
           Add to Cart
           <Plus className="w-3.5 h-3.5 ml-1" />

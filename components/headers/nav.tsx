@@ -1,4 +1,5 @@
 import { MapPin, ArrowUpRight } from "lucide-react";
+import Link from "next/link";
 
 const Nav = () => {
   return (
@@ -19,36 +20,36 @@ const Nav = () => {
         {/* Center: Navigation Links */}
         <nav className="flex-grow flex justify-center">
           <div className="flex items-center bg-white rounded-full shadow-sm p-1.5">
-            <a
-              href="#"
+            <Link
+              href="/"
               className="py-2 px-6 bg-primary text-white rounded-full font-semibold text-sm transition-colors"
             >
               Grocery
-            </a>
-            <a
-              href="#"
+            </Link>
+            <Link
+              href="/"
               className="py-2 px-6 text-gray-700 hover:text-teal-600 font-semibold text-sm transition-colors"
             >
               Pharmacy
-            </a>
-            <a
-              href="#"
+            </Link>
+            <Link
+              href="/"
               className="py-2 px-6 text-gray-700 hover:text-teal-600 font-semibold text-sm transition-colors"
             >
               Fashion
-            </a>
-            <a
-              href="#"
+            </Link>
+            <Link
+              href="/"
               className="py-2 px-6 text-gray-700 hover:text-teal-600 font-semibold text-sm transition-colors"
             >
               Offer
-            </a>
-            <a
-              href="#"
+            </Link>
+            <Link
+              href="/"
               className="py-2 px-6 text-gray-700 hover:text-teal-600 font-semibold text-sm transition-colors"
             >
               Flash Sale
-            </a>
+            </Link>
           </div>
         </nav>
 
