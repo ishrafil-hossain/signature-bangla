@@ -5,10 +5,12 @@ import ImageSection from "@/components/sections/image-section";
 import CategorySection from "@/components/home/category-section";
 import React from "react";
 import HotDealSection from "@/components/sections/hot-deal-section";
+import GroceryDetails from "@/components/product-details/grocery/grocery-details";
 
 const page = () => {
   return (
     <div>
+      <GroceryDetails/>
       <HeroBanner />
       <CategorySection />
       <ProductCarousel
