@@ -16,20 +16,20 @@ const ProductCard = () => {
 
   return (
     <Card
-      className="p-3 lg:p-4 relative group cursor-pointer"
+      className="p-3 lg:p-4 relative group cursor-pointer overflow-hidden"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
       {/* Overlay - Only For Large Device */}
       <div
-        className={`absolute inset-0 bg-gray-800/80 rounded-lg transition-opacity duration-300 hidden lg:flex flex-col items-center justify-center z-10 ${
+        className={`absolute inset-x-4 top-4 bottom-16 bg-gray-800/85 rounded-lg transition-opacity duration-300 hidden lg:flex flex-col items-center justify-center z-10 space-y-8 ${
           isHovered ? "opacity-100" : "opacity-0 pointer-events-none"
         }`}
       >
-        <h2 className="text-white text-2xl font-semibold mb-6">Add to Cart</h2>
+        <h2 className="text-white text-2xl font-semibold">Add to Cart</h2>
 
-        {/* Quantity Selector - For Large Device */}
-        <div className=" bg-cyan-200 rounded-full flex items-center gap-4 px-6 py-2 mb-4">
+        {/* Quantity Selector */}
+        <div className="bg-cyan-200 rounded-full flex items-center gap-4 px-6 py-2">
           <button
             onClick={decrementQuantity}
             className="text-gray-700 hover:text-gray-900"
@@ -46,14 +46,6 @@ const ProductCard = () => {
             <Plus className="w-5 h-5" />
           </button>
         </div>
-
-        {/* Details Button */}
-        <Button
-          variant="ghost"
-          className="text-white hover:text-white hover:bg-white/10"
-        >
-          Details
-        </Button>
       </div>
 
       {/* Heart Icon */}
@@ -79,7 +71,7 @@ const ProductCard = () => {
         </button>
       </div>
 
-      {/* product details  */}
+      {/* Product details */}
       <div className="mt-2.5 space-y-1 lg:space-y-3">
         <p className="text-[8px] lg:text-xs font-medium text-[#00000085]">
           500 gm
@@ -98,17 +90,35 @@ const ProductCard = () => {
       </div>
 
       {/* Buttons */}
-      <div className="mt-4 hidden lg:flex gap-2">
+      <div className="mt-4 relative lg:h-[36px]">
+
+        {/* Default Buttons */}
+        <div
+          className={`hidden lg:flex justify-between gap-2 transition-opacity duration-300 absolute inset-0 ${
+            isHovered ? "opacity-0 pointer-events-none" : "opacity-100"
+          }`}
+        >
+          <Button
+            variant="ghost"
+            className="py-1.5 border border-[#CCCCCC]"
+          >
+            Details
+          </Button>
+          <Button className="px-[11px] py-2.5 bg-primary hover:bg-teal-700 text-white">
+            Add to Cart
+            <Plus className="w-3.5 h-3.5" />
+          </Button>
+        </div>
+
+        {/* Hover Details Button (fade in) */}
         <Link
           href="/grocery/tomato"
-          className="border-[#CCCCCC] text-[#CCCCCC] hover:bg-teal-50"
+          className={`w-full block py-1.5 text-center bg-[#EDFCFF] hover:bg-[#B4EBF5] border-[#EBEBEB] rounded-md transition-opacity duration-300 absolute inset-0 ${
+            isHovered ? "opacity-100 z-50" : "opacity-0 pointer-events-none"
+          }`}
         >
           Details
         </Link>
-        <Button className="px-[11px] py-2.5 bg-primary hover:bg-teal-700 text-white">
-          Add to Cart
-          <Plus className="w-3.5 h-3.5 ml-1" />
-        </Button>
       </div>
     </Card>
   );
