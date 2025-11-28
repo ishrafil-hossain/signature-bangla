@@ -19,7 +19,7 @@ const ShoppingCart = () => {
 
   return (
     <div className="fixed inset-0 z-50 bg-black/40">
-      <div className="absolute top-[132px] right-0 bottom-0 bg-[#f5f6f6] shadow-lg rounded-tl-2xl transform transition-transform duration-300 overflow-y-auto w-full lg:w-[400px]">
+      <div className="absolute top-[132px] right-0 bottom-0 bg-[#f5f6f6] shadow-lg rounded-tl-2xl transform transition-transform duration-300 overflow-y-auto w-full lg:w-[400px] flex flex-col">
         
         {/* Header */}
         <div className="mx-4 mt-4 px-4 py-3 bg-white rounded-t-xl flex items-center justify-between flex-shrink-0">
