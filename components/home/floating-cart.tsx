@@ -1,14 +1,18 @@
 "use client";
+import { openDrawer } from "@/redux/slices/drawer-slice";
 import { ShoppingCart } from "lucide-react";
 import React, { useState } from "react";
+import { useDispatch } from "react-redux";
 
 const FloatingCart = () => {
   const [cartCount] = useState(3);
   const [cartTotal] = useState(26);
+  const dispatch = useDispatch();
 
   return (
     <div className="fixed right-0 bottom-6 z-50 hidden lg:block">
       <button
+        onClick={() => dispatch(openDrawer())}
         className="relative w-20 h-20 rounded-l-2xl shadow-xl transition-all duration-300 hover:scale-105 overflow-hidden"
         aria-label="Shopping Cart"
       >
