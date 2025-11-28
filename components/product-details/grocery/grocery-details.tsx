@@ -8,7 +8,7 @@ const GroceryDetails = () => {
   const [qty, setQty] = useState(1);
 
   return (
-    <div className="">
+    <div>
       <div className="container py-10 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
         {/* LEFT: Zoom Image */}
         <div className="w-full">
