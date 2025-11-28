@@ -5,13 +5,9 @@ import { Search, Heart, User, AppWindow, Menu } from "lucide-react";
 import Image from "next/image";
 import Sidebar from "./sidebar";
 import { useState } from "react";
-import ShoppingCart from "../cards/shopping-cart";
-import { useSelector } from "react-redux";
-import { RootState } from "@/redux/store/store";
 
 const TopHeader = () => {
   const [isOpen, setIsOpen] = useState<boolean>(false);
-  const isCartOpen = useSelector((state: RootState) => state.drawer.isOpen);
   const buttonTextColor = "text-teal-700";
   return (
     <div className="bg-primary fixed top-0 left-0 w-full">
@@ -161,19 +157,6 @@ const TopHeader = () => {
           </div>
         )}
       </nav>
-
-      {/* shopping cart  */}
-      {isCartOpen && (
-        <div className="fixed inset-0 bg-black/40 z-50">
-          <div
-            className={`absolute top-[130px] right-0 bottom-0 bg-white shadow-lg transform transition-transform duration-300 overflow-y-auto ${
-              isCartOpen ? "translate-x-0" : "-translate-x-full"
-            }`}
-          >
-            <ShoppingCart />
-          </div>
-        </div>
-      )}
     </div>
   );
 };
