@@ -9,6 +9,7 @@ import { Autoplay, Pagination, Navigation } from "swiper/modules";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import ProductCard from "../cards/product-card";
 import Link from "next/link";
+import { products } from "@/dummy-data/products";
 
 interface ProductCarouselProps {
   title: string;
@@ -43,16 +44,14 @@ const ProductCarousel: FC<ProductCarouselProps> = ({
 
       {/* Mobile View */}
       <div className="sm:hidden mt-4 overflow-x-auto scrollbar-none flex gap-4">
-        {Array(10)
-          .fill("")
-          .map((_, index) => (
-            <div
-              key={index}
-              className="min-w-[140px] bg-white rounded-2xl shadow-sm"
-            >
-              <ProductCard />
-            </div>
-          ))}
+        {products.map((product, index) => (
+          <div
+            key={index}
+            className="min-w-[140px] bg-white rounded-2xl shadow-sm"
+          >
+            <ProductCard product={product} />
+          </div>
+        ))}
       </div>
 
       {/* Desktop View */}
@@ -75,16 +74,14 @@ const ProductCarousel: FC<ProductCarouselProps> = ({
             1024: { slidesPerView: 4, spaceBetween: 20 },
           }}
         >
-          {Array(10)
-            .fill("")
-            .map((_, index) => (
-              <SwiperSlide
-                key={index}
-                className="bg-white w-full rounded-2xl shadow-sm"
-              >
-                <ProductCard />
-              </SwiperSlide>
-            ))}
+          {products.map((product, index) => (
+            <SwiperSlide
+              key={index}
+              className="bg-white w-full rounded-2xl shadow-sm"
+            >
+              <ProductCard product={product} />
+            </SwiperSlide>
+          ))}
         </Swiper>
 
         {/* Navigation Buttons */}
