@@ -34,9 +34,9 @@ const HotDealSection = () => {
 
         {/* product list  */}
         <section className="-mt-44 lg:-mt-40">
-          <div className="px-4 mt-4 overflow-x-auto scrollbar-hide flex [1364px]:justify-center gap-4">
-            {products.slice(0, 4)?.map((product, index) => (
-              <div key={index} className="">
+          <div className="px-4 mt-4 overflow-x-auto scrollbar-hide flex gap-4">
+            {products.slice(0, 5)?.map((product, index) => (
+              <div key={index}>
                 <ProductCard product={product} />
               </div>
             ))}
