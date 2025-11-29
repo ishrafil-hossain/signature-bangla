@@ -58,8 +58,8 @@ const Sidebar = ({ closeSidebar }: { closeSidebar?: () => void }) => {
 
   return (
     <div
-      className={`w-[200px] bg-white p-4 border-r rounded-lg overflow-y-auto scrollbar-custom
-        ${isFixed ? "lg:fixed lg:left-4 lg:top-32 lg:bottom-4" : "lg:static"}
+      className={`w-[200px] bg-white p-3 border-r rounded-lg overflow-y-auto scrollbar-custom
+        ${isFixed ? "lg:fixed xl:left-4 lg:top-32 lg:bottom-4" : "lg:static"}
       `}
     >
       <div className="">
@@ -87,7 +87,7 @@ const Sidebar = ({ closeSidebar }: { closeSidebar?: () => void }) => {
             ))}
           </div>
 
-          <div className="border-t my-4"></div>
+          <div className="border-t my-3"></div>
 
           {/* Accordion Section */}
           <Accordion type="single" collapsible className="space-y-1">
@@ -127,7 +127,7 @@ const Sidebar = ({ closeSidebar }: { closeSidebar?: () => void }) => {
             ))}
           </Accordion>
 
-          <div className="border-t my-4"></div>
+          <div className="border-t my-3"></div>
 
           {/* Bottom Menu Items */}
           <div className="space-y-1">

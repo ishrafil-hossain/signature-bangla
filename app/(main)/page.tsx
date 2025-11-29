@@ -17,7 +17,7 @@ const page = () => {
         buttonUrl="#"
         bgColor="#E9F6FF"
       />
-      {/* <HotDealSection />
+      <HotDealSection />
       <ImageSection image="/assets/section-image.png" />
       <ProductCarousel
         title="You Might Need"
@@ -43,7 +43,7 @@ const page = () => {
         buttonUrl="#"
         bgImage="/assets/carousel-bg-image-2.jpg"
       />
-      <ImageSection image="/assets/section-image-2.png" /> */}
+      <ImageSection image="/assets/section-image-2.png" />
     </div>
   );
 };

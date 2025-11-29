@@ -43,19 +43,16 @@ const ProductCarousel: FC<ProductCarouselProps> = ({
       </div>
 
       {/* Mobile View */}
-      <div className="sm:hidden mt-4 overflow-x-auto scrollbar-none flex gap-4">
+      <div className="md:hidden mt-4 overflow-x-auto scrollbar-none flex gap-4">
         {products.map((product, index) => (
-          <div
-            key={index}
-            className="min-w-[140px] bg-white rounded-2xl shadow-sm"
-          >
+          <div key={index}>
             <ProductCard product={product} />
           </div>
         ))}
       </div>
 
       {/* Desktop View */}
-      <div className="hidden sm:block mt-3 my-3 relative">
+      <div className="hidden md:block mt-3 my-3 relative">
         <Swiper
           autoplay={{
             delay: 2500,
@@ -70,14 +67,15 @@ const ProductCarousel: FC<ProductCarouselProps> = ({
           modules={[Autoplay, Pagination, Navigation]}
           onSwiper={(swiper) => (swiperRef.current = swiper)}
           breakpoints={{
-            640: { slidesPerView: 2, spaceBetween: 15 },
-            1024: { slidesPerView: 4, spaceBetween: 20 },
+            640: { slidesPerView: 4, spaceBetween: 15 },
+            1024: { slidesPerView: 3, spaceBetween: 20 },
+            1400: { slidesPerView: 4, spaceBetween: 20 },
+            1650: { slidesPerView: 5, spaceBetween: 20 },
           }}
         >
           {products.map((product, index) => (
             <SwiperSlide
               key={index}
-              className="bg-white w-full rounded-2xl shadow-sm"
             >
               <ProductCard product={product} />
             </SwiperSlide>

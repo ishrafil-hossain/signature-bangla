@@ -42,11 +42,9 @@ const ProductCard: FC<Props> = ({ product }) => {
     dispatch(decreaseQty(id));
   };
 
-  console.log("cartItem", cartItem);
-
   return (
     <Card
-      className="p-3 lg:p-4 relative group cursor-pointer overflow-hidden"
+      className="p-3 lg:p-4 min-w-[140px] lg:min-w-[236px] relative group cursor-pointer overflow-hidden"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
@@ -106,7 +104,7 @@ const ProductCard: FC<Props> = ({ product }) => {
         <p className="text-[8px] lg:text-xs font-medium text-[#00000085]">
           {weight}
         </p>
-        <h3 className="text-xs lg:text-sm lg:font-medium text-[#2C2C2C] line-clamp-2">
+        <h3 className="text-xs lg:text-sm lg:font-medium text-[#2C2C2C] line-clamp-1 lg:line-clamp-2">
           {name}
         </h3>
         <p className="flex items-center gap-1">
@@ -139,7 +137,7 @@ const ProductCard: FC<Props> = ({ product }) => {
         {/* Hover Details Button (fade in) */}
         <Link
           href="/grocery/tomato"
-          className={`w-full block py-1.5 text-center bg-[#EDFCFF] hover:bg-[#B4EBF5] border-[#EBEBEB] rounded-md transition-opacity duration-300 absolute inset-0 ${
+          className={`w-full hidden lg:block py-1.5 text-center bg-[#EDFCFF] hover:bg-[#B4EBF5] border-[#EBEBEB] rounded-md transition-opacity duration-300 absolute inset-0 ${
             isHovered ? "opacity-100 z-50" : "opacity-0 pointer-events-none"
           }`}
         >

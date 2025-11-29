@@ -9,6 +9,7 @@ import { Autoplay, Pagination, Navigation } from "swiper/modules";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import ProductCard from "../cards/product-card";
 import Link from "next/link";
+import { products } from "@/dummy-data/products";
 
 interface ProductCarouselBGProps {
   title: string;
@@ -41,21 +42,19 @@ const ProductCarouselBG: FC<ProductCarouselBGProps> = ({
       </div>
 
       {/* Mobile View */}
-      <div className="sm:hidden mt-4 overflow-x-auto scrollbar-none flex gap-4">
-        {Array(10)
-          .fill("")
-          .map((_, index) => (
-            <div
-              key={index}
-              className="min-w-[140px] bg-white rounded-2xl shadow-sm"
-            >
-              <ProductCard />
-            </div>
-          ))}
+      <div className="md:hidden mt-4 overflow-x-auto scrollbar-none flex gap-4">
+        {products.map((product, index) => (
+          <div
+            key={index}
+            className="min-w-[140px] bg-white rounded-2xl shadow-sm"
+          >
+            <ProductCard product={product} />
+          </div>
+        ))}
       </div>
 
       {/* Desktop View */}
-      <div className="hidden sm:block mt-3 my-3 relative">
+      <div className="hidden md:block mt-3 my-3 relative">
         <Swiper
           autoplay={{
             delay: 2500,
@@ -70,27 +69,17 @@ const ProductCarouselBG: FC<ProductCarouselBGProps> = ({
           modules={[Autoplay, Pagination, Navigation]}
           onSwiper={(swiper) => (swiperRef.current = swiper)}
           breakpoints={{
-            320: {
-              slidesPerView: 1,
-              spaceBetween: 10,
-            },
-            640: {
-              slidesPerView: 2,
-              spaceBetween: 15,
-            },
-            1024: {
-              slidesPerView: 4,
-              spaceBetween: 20,
-            },
+            640: { slidesPerView: 4, spaceBetween: 15 },
+            1024: { slidesPerView: 3, spaceBetween: 20 },
+            1400: { slidesPerView: 4, spaceBetween: 20 },
+            1650: { slidesPerView: 5, spaceBetween: 20 },
           }}
         >
-          {Array(10)
-            .fill("")
-            .map((_, index) => (
-              <SwiperSlide key={index} className=" bg-white w-full rounded-lg">
-                <ProductCard />
-              </SwiperSlide>
-            ))}
+          {products.map((product, index) => (
+            <SwiperSlide key={index} className=" bg-white w-full rounded-lg">
+              <ProductCard product={product} />
+            </SwiperSlide>
+          ))}
         </Swiper>
 
         {/* Buttons */}
