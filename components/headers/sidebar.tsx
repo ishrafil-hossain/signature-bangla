@@ -34,19 +34,80 @@ const Sidebar = ({ closeSidebar }: { closeSidebar?: () => void }) => {
       icon: ShoppingBasket,
       label: "Grocery",
       category: "grocery",
-      subcategories: ["Rice", "Oil", "Vegetables", "Snacks"],
+      children: [
+        {
+          id: 1,
+          name: "Fruits & Vegetables",
+          path: "fruits-vegetables",
+          sub_children: [
+            { id: 101, name: "Fresh Vegetable", path: "fresh-vegetable" },
+            { id: 102, name: "Fresh Fruits", path: "fresh-fruits" },
+            { id: 103, name: "Organic Items", path: "organic-items" },
+          ],
+        },
+        {
+          id: 2,
+          name: "Snacks",
+          path: "snacks",
+          sub_children: [
+            { id: 201, name: "Chips", path: "chips" },
+            { id: 202, name: "Biscuits", path: "biscuits" },
+            { id: 203, name: "Noodles", path: "noodles" },
+          ],
+        },
+      ],
     },
+
     {
       icon: Pill,
       label: "Pharmacy",
       category: "pharmacy",
-      subcategories: ["Medicine", "Vitamins", "Baby Care"],
+      children: [
+        {
+          id: 3,
+          name: "Medicine",
+          path: "medicine",
+          sub_children: [
+            { id: 301, name: "Pain Killer", path: "pain-killer" },
+            { id: 302, name: "Antibiotics", path: "antibiotics" },
+          ],
+        },
+        {
+          id: 4,
+          name: "Baby Care",
+          path: "baby-care",
+          sub_children: [
+            { id: 401, name: "Lotion", path: "lotion" },
+            { id: 402, name: "Oils", path: "oils" },
+          ],
+        },
+      ],
     },
+
     {
       icon: Shirt,
       label: "Fashion",
       category: "fashion",
-      subcategories: ["Men", "Women", "Kids", "Accessories"],
+      children: [
+        {
+          id: 5,
+          name: "Men",
+          path: "men",
+          sub_children: [
+            { id: 501, name: "T-Shirts", path: "t-shirts" },
+            { id: 502, name: "Shirts", path: "shirts" },
+          ],
+        },
+        {
+          id: 6,
+          name: "Women",
+          path: "women",
+          sub_children: [
+            { id: 601, name: "Saree", path: "saree" },
+            { id: 602, name: "Kurtis", path: "kurtis" },
+          ],
+        },
+      ],
     },
   ];
 
@@ -106,21 +167,39 @@ const Sidebar = ({ closeSidebar }: { closeSidebar?: () => void }) => {
                   </div>
                 </AccordionTrigger>
 
+                {/* CHILDREN LEVEL */}
                 <AccordionContent className="px-3 pb-2 pt-1">
-                  <div className="pl-8 space-y-1">
-                    {category.subcategories.map((sub, i) => {
-                      const slug = sub.toLowerCase().replace(/\s+/g, "-"); // slugify
-
-                      return (
-                        <Link
-                          key={i}
-                          href={`/${category.category}/${slug}`}
-                          className="block text-sm text-gray-600 py-1.5 hover:text-gray-900 cursor-pointer"
+                  <div className="pl-6 space-y-1">
+                    {category.children.map((child) => (
+                      <Accordion
+                        key={child.id}
+                        type="single"
+                        collapsible
+                        className="ml-2"
+                      >
+                        <AccordionItem
+                          value={child.path}
+                          className="border-none"
                         >
-                          {sub}
-                        </Link>
-                      );
-                    })}
+                          <AccordionTrigger className="text-sm text-gray-700 py-1 hover:no-underline hover:bg-gray-50 rounded">
+                            {child.name}
+                          </AccordionTrigger>
+
+                          {/* SUB-CHILDREN LEVEL */}
+                          <AccordionContent className="pl-6 space-y-1">
+                            {child.sub_children.map((sub) => (
+                              <Link
+                                key={sub.id}
+                                href={`/${category.category}/${child.path}/${sub.path}`}
+                                className="block text-sm text-gray-600 py-1.5 hover:text-gray-900 cursor-pointer"
+                              >
+                                {sub.name}
+                              </Link>
+                            ))}
+                          </AccordionContent>
+                        </AccordionItem>
+                      </Accordion>
+                    ))}
                   </div>
                 </AccordionContent>
               </AccordionItem>
