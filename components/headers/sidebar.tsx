@@ -190,7 +190,7 @@ const Sidebar = ({ closeSidebar }: { closeSidebar?: () => void }) => {
                             {child.sub_children.map((sub) => (
                               <Link
                                 key={sub.id}
-                                href={`/${category.category}/${child.path}/${sub.path}`}
+                                href={`/${sub.path}`}
                                 className="block text-sm text-gray-600 py-1.5 hover:text-gray-900 cursor-pointer"
                               >
                                 {sub.name}

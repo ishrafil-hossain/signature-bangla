@@ -16,6 +16,7 @@ interface ProductCarouselProps {
   buttonName: string;
   buttonUrl: string;
   bgColor?: string;
+  showHeader?: boolean;
 }
 
 const ProductCarousel: FC<ProductCarouselProps> = ({
@@ -23,6 +24,7 @@ const ProductCarousel: FC<ProductCarouselProps> = ({
   buttonName,
   buttonUrl,
   bgColor = "#E9F6FF",
+  showHeader = true,
 }) => {
   const swiperRef = useRef<any>(null);
 
@@ -32,15 +34,17 @@ const ProductCarousel: FC<ProductCarouselProps> = ({
       style={{ backgroundColor: bgColor }}
     >
       {/* Header */}
-      <div className="flex justify-between">
-        <p className="text-2xl text-[#001F25] font-medium">{title}</p>
-        <Link
-          href={buttonUrl}
-          className="text-base text-[#FC6604] lg:text-[#001F25] font-medium"
-        >
-          {buttonName}
-        </Link>
-      </div>
+      {showHeader && (
+        <div className="flex justify-between">
+          <p className="text-2xl text-[#001F25] font-medium">{title}</p>
+          <Link
+            href={buttonUrl}
+            className="text-base text-[#FC6604] lg:text-[#001F25] font-medium"
+          >
+            {buttonName}
+          </Link>
+        </div>
+      )}
 
       {/* Mobile View */}
       <div className="md:hidden mt-4 overflow-x-auto scrollbar-none flex gap-4">
@@ -74,9 +78,7 @@ const ProductCarousel: FC<ProductCarouselProps> = ({
           }}
         >
           {products.map((product, index) => (
-            <SwiperSlide
-              key={index}
-            >
+            <SwiperSlide key={index}>
               <ProductCard product={product} />
             </SwiperSlide>
           ))}
