@@ -17,21 +17,26 @@ export default function MainLayout({
         <Nav />
       </div>
 
-       <div>
+      <div>
         <ShoppingCart />
         <FloatingCart />
       </div>
-     
+
       <main className="grid grid-cols-1 lg:grid-cols-12">
         <div className="col-span-2 hidden lg:block">
           <Sidebar />
         </div>
-        <div className="lg:col-span-9">{children}</div>
-        <div className="col-span-1 hidden lg:block"> </div>
+        <div className="lg:col-span-10">
+          <div className="lg:col-span-9">{children}</div>
+          <div className="col-span-1 hidden lg:block"> </div>
+          <div className="col-span-10">
+            <Footer />
+          </div>
+        </div>
       </main>
-      <div id="footer-sentinel">
+      {/* <div id="footer-sentinel">
         <Footer />
-      </div>
+      </div> */}
     </div>
   );
 }
